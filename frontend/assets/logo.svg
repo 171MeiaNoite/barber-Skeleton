@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 140" width="420" height="140">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;display=swap');
+    </style>
+  </defs>
+
+  <!-- Scissors icon -->
+  <g transform="translate(210, 28)" fill="none" stroke="#f2ede8" stroke-width="1.5" stroke-linecap="round">
+    <!-- Handle left -->
+    <ellipse cx="-28" cy="-4" rx="7" ry="5" transform="rotate(-30 -28 -4)"/>
+    <!-- Handle right -->
+    <ellipse cx="28" cy="-4" rx="7" ry="5" transform="rotate(30 28 -4)"/>
+    <!-- Blades -->
+    <line x1="-22" y1="-1" x2="0" y2="12"/>
+    <line x1="22" y1="-1" x2="0" y2="12"/>
+    <!-- Pivot -->
+    <circle cx="0" cy="6" r="2.5" fill="#f2ede8"/>
+    <!-- Blade tips -->
+    <line x1="0" y1="12" x2="-8" y2="20"/>
+    <line x1="0" y1="12" x2="8" y2="20"/>
+  </g>
+
+  <!-- Thin separator line -->
+  <line x1="80" y1="40" x2="340" y2="40" stroke="#333" stroke-width="0.5"/>
+
+  <!-- SHOK text -->
+  <text
+    x="210"
+    y="96"
+    font-family="'Bebas Neue', 'Arial Black', sans-serif"
+    font-size="64"
+    fill="#f2ede8"
+    text-anchor="middle"
+    letter-spacing="16"
+  >SHOK</text>
+
+  <!-- BARBER text -->
+  <text
+    x="210"
+    y="116"
+    font-family="'Arial', sans-serif"
+    font-size="11"
+    fill="#888"
+    text-anchor="middle"
+    letter-spacing="10"
+    font-weight="300"
+  >BARBER</text>
+
+  <!-- Bottom line -->
+  <line x1="80" y1="126" x2="340" y2="126" stroke="#333" stroke-width="0.5"/>
+
+  <!-- Corner decorators -->
+  <rect x="75" y="35" width="8" height="1" fill="#666"/>
+  <rect x="75" y="35" width="1" height="8" fill="#666"/>
+  <rect x="337" y="35" width="8" height="1" fill="#666"/>
+  <rect x="345" y="35" width="1" height="8" fill="#666"/>
+  <rect x="75" y="122" width="8" height="1" fill="#666"/>
+  <rect x="75" y="122" width="1" height="8" fill="#666"/>
+  <rect x="337" y="122" width="8" height="1" fill="#666"/>
+  <rect x="345" y="122" width="1" height="8" fill="#666"/>
+</svg>

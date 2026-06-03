@@ -1,0 +1,109 @@
+<!-- =======================================================
+     SHOK BARBER — cadastro.html
+     ======================================================= -->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Cadastro | Shok Barber</title>
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body class="auth-page">
+
+  <div class="auth-container">
+
+    <div class="auth-brand">
+
+      <img
+        src="./assets/logo-barbershok.png"
+        alt="Barber Shok"
+        class="logo"
+      />
+
+      <h1>
+        Precisão que define.<br>
+        Estilo que permanece.
+      </h1>
+
+      <p>SALVADOR, BAHIA — BARBEARIA PREMIUM</p>
+
+      <div class="auth-links">
+        <a href="./index.html">INÍCIO</a>
+        <a href="./usuario.html">SERVIÇOS</a>
+      </div>
+
+    </div>
+
+    <div class="auth-card">
+
+      <img
+        src="./assets/logo-barbershok.png"
+        alt="Barber Shok"
+        class="logo"
+      />
+
+      <h2>Criar conta</h2>
+
+      <p>Seu horário na régua começa aqui.</p>
+
+      <form id="cadastroForm">
+
+        <label>Nome</label>
+        <input
+          type="text"
+          name="name"
+          placeholder="Seu nome"
+          required
+        />
+
+        <label>Telefone</label>
+        <input
+          type="tel"
+          name="phone"
+          placeholder="71999999999"
+          required
+        />
+
+        <label>CPF</label>
+        <input
+          type="text"
+          name="cpf"
+          placeholder="Digite seu CPF"
+          required
+        />
+
+        <label>Senha</label>
+        <input
+          type="password"
+          name="password"
+          placeholder="Mínimo 6 caracteres"
+          required
+        />
+
+        <button type="submit">
+          Cadastrar
+        </button>
+
+      </form>
+
+      <div class="login-link">
+        Já tem conta?
+        <a href="./login.html">Entrar</a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="./js/main.js"></script>
+  <script src="./js/auth.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Shok Barber</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="admin-page">
+
+  <!-- ─── LOGIN OVERLAY ──────────────────────────────────────── -->
+  <div class="admin-login-overlay" id="loginOverlay">
+    <div class="login-card">
+      <img src="assets/logo.svg" alt="Shok Barber" onerror="this.style.display='none'" />
+      <p class="login-title">Área Administrativa</p>
+
+      <div class="login-form">
+        <div class="input-group">
+          <label class="input-label" for="adminPassword">Senha de Acesso</label>
+          <input
+            type="password"
+            id="adminPassword"
+            class="input-field"
+            placeholder="Digite a senha"
+            autocomplete="current-password"
+          />
+        </div>
+        <div class="login-error" id="loginError">Senha incorreta. Tente novamente.</div>
+        <button class="btn btn-primary" id="loginBtn" style="width:100%; margin-top:0.5rem;">
+          <span id="loginBtnText">Entrar</span>
+        </button>
+      </div>
+
+      <a href="index.html" style="font-size:0.75rem; color:var(--text-muted); letter-spacing:0.1em;">
+        ← Voltar ao site
+      </a>
+    </div>
+  </div>
+
+  <!-- ─── ADMIN NAVBAR ────────────────────────────────────────── -->
+  <nav class="admin-navbar" id="adminNavbar" style="display:none;">
+    <a href="index.html">
+      <img src="assets/logo.svg" alt="Shok Barber" onerror="this.style.display='none'" />
+    </a>
+    <div class="admin-nav-right">
+      <span class="admin-badge">Painel Admin</span>
+      <button class="btn btn-ghost btn-sm" id="logoutBtn">
+        <span>Sair</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ─── ADMIN MAIN ──────────────────────────────────────────── -->
+  <main class="admin-main" id="adminMain" style="display:none;">
+
+    <!-- Stats -->
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <span class="stat-label">Total Agendamentos</span>
+        <span class="stat-value" id="statTotal">—</span>
+        <span class="stat-sub">Ativos (sem cancelados)</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Hoje</span>
+        <span class="stat-value" id="statHoje">—</span>
+        <span class="stat-sub">Agendamentos para hoje</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Pendentes</span>
+        <span class="stat-value" id="statPendentes">—</span>
+        <span class="stat-sub">Aguardando confirmação</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Confirmados</span>
+        <span class="stat-value" id="statConfirmados">—</span>
+        <span class="stat-sub">Prontos para atender</span>
+      </div>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+      <div class="input-group" style="flex-shrink:0;">
+        <input
+          type="date"
+          class="input-field"
+          id="filterDate"
+          title="Filtrar por data"
+          style="max-width:180px;"
+        />
+      </div>
+
+      <select class="filter-select" id="filterStatus">
+        <option value="todos">Todos os status</option>
+        <option value="pendente">Pendente</option>
+        <option value="confirmado">Confirmado</option>
+        <option value="concluído">Concluído</option>
+        <option value="cancelado">Cancelado</option>
+      </select>
+
+      <input
+        type="text"
+        class="input-field filter-search"
+        id="filterSearch"
+        placeholder="Buscar por nome ou WhatsApp..."
+      />
+
+      <div class="filter-actions">
+        <button class="btn btn-ghost btn-sm" id="clearFiltersBtn">
+          <span>Limpar</span>
+        </button>
+        <button class="btn btn-primary btn-sm" id="refreshBtn">
+          <span>↻ Atualizar</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrapper">
+      <table class="appointments-table" id="appointmentsTable">
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Serviço</th>
+            <th>Data</th>
+            <th>Horário</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="appointmentsTbody">
+          <tr>
+            <td colspan="6">
+              <div class="empty-state">
+                <span class="empty-state-icon">⏳</span>
+                Carregando agendamentos...
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- ─── MODAL: Editar Agendamento ───────────────────────────── -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Editar Agendamento</h3>
+        <button class="modal-close" id="closeEditModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editAppointmentId" />
+
+        <div class="input-group">
+          <label class="input-label">Cliente</label>
+          <p id="editClientName" style="font-family:var(--font-heading); font-size:1.1rem; color:var(--text);"></p>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="editService">Serviço</label>
+          <select id="editService" class="input-field">
+            <option value="Corte">Corte</option>
+            <option value="Barba">Barba</option>
+            <option value="Corte + Barba">Corte + Barba</option>
+            <option value="Sobrancelha">Sobrancelha</option>
+            <option value="Pigmentação">Pigmentação</option>
+            <option value="Design de Barba">Design de Barba</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="editDate">Data</label>
+          <input type="date" id="editDate" class="input-field" />
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="editTime">Horário</label>
+          <select id="editTime" class="input-field">
+            <option value="">Carregando...</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="editStatus">Status</label>
+          <select id="editStatus" class="input-field">
+            <option value="pendente">Pendente</option>
+            <option value="confirmado">Confirmado</option>
+            <option value="concluído">Concluído</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label" for="editNotes">Observações</label>
+          <input type="text" id="editNotes" class="input-field" placeholder="Opcional..." />
+        </div>
+
+        <p id="editError" style="display:none; color:var(--s-cancelled); font-size:0.8rem;"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-sm" id="cancelEditBtn"><span>Cancelar</span></button>
+        <button class="btn btn-primary btn-sm" id="saveEditBtn">
+          <span id="saveEditBtnText">Salvar Alterações</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MODAL: Confirmar Cancelamento ─────────────────────── -->
+  <div class="modal-overlay" id="cancelModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Cancelar Agendamento</h3>
+        <button class="modal-close" id="closeCancelModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-dim); font-size:0.9rem; line-height:1.7;">
+          Tem certeza que deseja cancelar o agendamento de
+          <strong id="cancelClientName" style="color:var(--text);"></strong>?
+          <br />Esta ação não pode ser desfeita.
+        </p>
+        <input type="hidden" id="cancelAppointmentId" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost btn-sm" id="noCancelBtn"><span>Não, manter</span></button>
+        <button class="btn btn-danger btn-sm" id="yesCancelBtn">
+          <span>Sim, cancelar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/main.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

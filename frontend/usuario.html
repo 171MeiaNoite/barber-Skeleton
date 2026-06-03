@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shok Barber | Agendamento</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="welcome">
+      <h1 id="welcomeUser">Olá 👋</h1>
+      <p>Do que vamos hoje?</p>
+    </section>
+
+    <section class="card">
+      <div class="brand">
+        <img src="./assets/logo-barbershok.png" alt="Shok Barber" class="logo" />
+        <h2>Shok Barber</h2>
+      </div>
+
+      <form id="appointmentForm">
+        <input
+          type="text"
+          id="name"
+          placeholder="Seu nome"
+          required
+        />
+
+        <input
+          type="text"
+          id="phone"
+          placeholder="WhatsApp"
+          required
+        />
+
+        <select id="service" required>
+          <option value="">Carregando serviços...</option>
+        </select>
+
+        <input
+          type="date"
+          id="date"
+          required
+        />
+
+        <select id="hour" required>
+          <option value="">Escolha um horário</option>
+          <option value="09:00">09:00</option>
+          <option value="10:00">10:00</option>
+          <option value="11:00">11:00</option>
+          <option value="13:00">13:00</option>
+          <option value="14:00">14:00</option>
+          <option value="15:00">15:00</option>
+          <option value="16:00">16:00</option>
+          <option value="17:00">17:00</option>
+          <option value="18:00">18:00</option>
+        </select>
+
+        <button type="submit">Agendar horário</button>
+      </form>
+
+      <button class="logout-btn" onclick="logout()">Sair</button>
+
+      <p id="message"></p>
+    </section>
+  </main>
+
+  <script src="./js/usuario.js"></script>
+</body>
+</html>

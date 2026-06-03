@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Shok Barber</title>
+  <link rel="stylesheet" href="./css/auth.css" />
+</head>
+<body>
+  <main class="auth-page">
+    <section class="auth-card">
+      <div class="brand">
+        <img src="./assets/logo-barbershok.png" alt="Shok Barber" />
+        <h1>Shok Barber</h1>
+        <p>Entre e agende seu horário com estilo.</p>
+      </div>
+
+      <form id="loginForm">
+        <label>CPF ou telefone</label>
+        <input type="text" id="identifier" placeholder="Digite seu CPF ou telefone" required />
+
+        <label>Senha</label>
+        <input type="password" id="password" placeholder="Digite sua senha" required />
+
+        <button type="submit">Entrar</button>
+      </form>
+
+      <p class="switch">
+        Ainda não tem conta?
+        <a href="./cadastro.html">Criar conta</a>
+      </p>
+
+      <p id="message" class="message"></p>
+    </section>
+  </main>
+
+  <script src="./js/auth.js"></script>
+</body>
+</html>
